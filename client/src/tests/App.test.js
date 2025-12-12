@@ -1,0 +1,1 @@
+// moved from src/App.test.js
