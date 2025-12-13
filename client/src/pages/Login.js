@@ -33,7 +33,15 @@ export default function Login({ onLogin }) {
         />
         <button type="submit">Login</button>
       </form>
-      {error && <div className="error">{error}</div>}
+      {error && (
+        <div className="error">
+          {typeof error === 'string'
+            ? error
+            : error && error.message
+              ? error.message
+              : JSON.stringify(error, null, 2)}
+        </div>
+      )}
     </div>
   );
 }
